@@ -17,14 +17,14 @@ All responses with a status code other than 2xx will be of the form:
 
 ### Successful Responses
 All responses with a status code of 2xx will be of the form:
-```json
+```
 {
    "url": "The URL the user accessed to receive this response",
-   "document_count": <Number of documents returned>,
-   "page": <Page number, if results exist>,
+   "document_count": "Number of documents returned",
+   "page": "Page number, if results exist",
    "next_page": "The URL for the next page, if enough results for more than one page and not on the last page",
    "prev_page": "The URL for the previous page, if enough results for more than one page and not on the first page",
-   "results": <An array of all results returned. If no results, returns an empty array>
+   "results": "An array of all results returned. If no results, returns an empty array"
 }
 ```
 
