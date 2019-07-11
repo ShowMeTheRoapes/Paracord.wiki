@@ -1,1 +1,4 @@
-This is where our API Design will go, so that we can reference it as we develop our API.
+# Paracord API Design
+
+### API Language
+The Paracord API is RESTful. All requests to the API should be in JSON format. All responses from the API will be in JSON format.
