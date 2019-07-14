@@ -55,10 +55,50 @@ The user will utilize the PATCH method when they would like to update one or mor
 
 These endpoints should be infrequent, but if there is an action that we want the users to be able to invoke on specific resources, this is how the endpoint will be formatted. **These will *always* require the POST method.**
 
-### Get By Other ID
+### GET By Other ID
 `{base}/resources/otherResource?otherIdName=:id`
 
 This endpoint format will rarely be used, if ever.
 
 ## Status Codes
 
+### GET
+* 200 - Successfully retrieved item by ID
+* 400 - A bad request was given
+    * Example: Path ID does not follow the expected format
+* 404 - ID was correct format, but item with that ID could not be found
+* 5xx - Exception occurred
+
+### POST
+* 201 - Successfully created item specified by user. Return the created object
+* 400 - A bad request was given
+    * Example: One of the values requested on the created object fails validation
+* 5xx - Exception occurred
+
+### PUT
+* 200 - Successfully replaced item with the given ID with given body
+* 201 - Successfully created item with the given ID and given body if no item with that ID existed
+* 400 - A bad request was given
+    * Example: One of the values requested on the created object fails validation
+* 5xx - Exception occurred
+
+### PATCH
+* 200 - Successfully updated given values on item with the given ID. Return the newly updated object
+* 400 - A bad request was given
+    * Example: One of the values requested on the created object fails validation
+* 409 - A conflict occurred
+    * Example: Trying to update a missing or deleted resource
+* 5xx - Exception occurred
+
+### Action
+* 200 - Successfully ran or began the action against the requested item
+* 400 - A bad request was given
+    * Example: Path ID does not follow the expected format
+* 5xx - Exception occurred
+
+### GET By Other ID
+* 200 - Successfully retrieved item or items by another ID
+* 200 - No results. Successfully hit the endpoint, but no results were found. Return an empty object
+* 400 - A bad request was given
+    * Example: Path ID does not follow the expected format
+* 5xx - Exception occurred
