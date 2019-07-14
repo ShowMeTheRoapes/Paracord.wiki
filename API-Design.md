@@ -30,7 +30,7 @@ All responses with a status code of 2xx will be of the form:
 
 ## Endpoint Structure
 
-### Get By ID
+### GET
 `{base}/resources/:id`
 
 The resource will always be plural.
